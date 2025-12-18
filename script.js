@@ -136,3 +136,54 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, 1000);
 });
+
+// Function to handle window focus (Polish)
+function focusWindow(activeWin) {
+    document.querySelectorAll('.window').forEach(win => {
+        win.classList.remove('active-window');
+    });
+    activeWin.classList.add('active-window');
+    activeWin.style.zIndex = ++highestZ;
+}
+
+// Update your UNIFIED DRAGGABLE LOGIC
+winElements.forEach(win => {
+    const titleBar = win.querySelector('.title-bar');
+    
+    // Fix: Highlight window on click
+    win.addEventListener('mousedown', () => {
+        focusWindow(win);
+    });
+
+    if (titleBar) {
+        titleBar.onmousedown = function(e) {
+            if (e.target.tagName === 'BUTTON') return;
+            e.stopPropagation();
+            
+            focusWindow(win); // Ensure it's focused when starting drag
+            useStamina(5);
+            
+            let shiftX = e.clientX - win.getBoundingClientRect().left;
+            let shiftY = e.clientY - win.getBoundingClientRect().top;
+
+            function moveAt(pageX, pageY) {
+                win.style.left = pageX - shiftX + 'px';
+                win.style.top = pageY - shiftY + 'px';
+            }
+
+            function onMouseMove(event) {
+                moveAt(event.pageX, event.pageY);
+            }
+
+            document.addEventListener('mousemove', onMouseMove);
+
+            document.onmouseup = function() {
+                document.removeEventListener('mousemove', onMouseMove);
+                document.onmouseup = null;
+            };
+        };
+        titleBar.ondragstart = () => false;
+    }
+});
+
+

@@ -123,9 +123,50 @@ button:hover {
     transition: opacity 2.5s ease-in-out;
     pointer-events: all; 
 }
-
-/* This class is added via JavaScript */
 .fog-dissipate {
     opacity: 0 !important;
     pointer-events: none;
 }
+
+/* CRT SCANLINE EFFECT with added Flicker */
+.crt-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 999;
+    animation: crt-flicker 0.1s infinite; /* Added flicker */
+}
+
+@keyframes crt-flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.96; }
+    100% { opacity: 1; }
+}
+
+/* WINDOWS - Added transition and base glow */
+.window { 
+    background: var(--win-bg); 
+    border: 2px solid var(--rust-silver); 
+    position: absolute; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.8); 
+    z-index: 10; 
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s; /* Smooth transitions */
+}
+
+/* Active Window Highlight */
+.window.active-window {
+    border-color: var(--blood-red);
+    box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
+}
+
+/* HOVER GLOW for Slots & Buttons */
+.slot:hover, .item-main:hover {
+    border-color: var(--blood-red);
+    box-shadow: 0 0 10px var(--blood-red);
+    cursor: crosshair;
+}
+
