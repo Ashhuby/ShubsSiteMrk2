@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ABYSS | Software Engineer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="fog-wall"></div>
+    <div id="death-screen"><div class="death-text">YOU DIED</div></div>
+    <div class="crt-overlay"></div>
+    
+    <audio id="bonfire-snd" src="Audio/yt1s_Sh0YdZA.mp3" loop></audio>
+
+    <div class="hud-container">
+        <div class="stats-bars">    
+            <div class="bar-wrapper">
+                <div class="bar-bg hp-bg"><div class="bar-fill hp-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="bar-wrapper">
+                <div class="bar-bg fp-bg"><div class="bar-fill fp-fill" style="width: 60%;"></div></div>
+            </div>
+            <div class="bar-wrapper">
+                <div class="bar-bg st-bg"><div class="bar-fill st-fill" style="width: 40%;"></div></div>
+            </div>
+        </div>
+
+        
+
+        <div id="coin-toss-window" class="window" style="width: 250px; top: 30%; left: 35%; display: none;">
+            <div class="title-bar"><div class="title-bar-text">A COIN TOSS...</div></div>
+            <div class="window-body">
+                <p class="disturbed-text">Flip the coin. Heads you live, Tails you perish.</p>
+                <div style="text-align: center;">
+                    <button onclick="flipCoin('heads')">[ HEADS ]</button>
+                    <button onclick="flipCoin('tails')">[ TAILS ]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="desktop">
+        <div class="window main-win" style="width: 400px; top: 15%; left: 5%;">
+            <div class="title-bar"><div class="title-bar-text">FATE_LOG.txt</div></div>
+            <div class="window-body">
+                <p class="status-text">STATUS: <span class="soul-count disturbed-text">HUMANITY RESTORED</span></p>
+                <hr class="blood-rule">
+                <h2>The Engineer_</h2>
+                <p>Coding in the dark. Surviving the dungeon.</p>
+                <nav>
+                    <a href="#" data-lore="An ancient record of past codebases.">[ ARCHIVE ]</a><br>
+                    <a href="#" data-lore="Dark ceremonies performed to summon production builds.">[ RITUALS ]</a><br>
+                    <a href="#" data-lore="A terrifying void for senior architects.">[ BEYOND ]</a>
+                </nav>
+            </div>
+        </div>
+
+        <div id="lore-box" class="window" style="width: 250px; top: 45%; left: 5%; display: none;">
+            <div class="title-bar"><div class="title-bar-text">ITEM INFO</div></div>
+            <div class="window-body"><p id="lore-text"></p></div>
+        </div>
+
+        <div class="window" style="width: 300px; top: 10%; left: 45%;">
+            <div class="title-bar"><div class="title-bar-text">SIGHTINGS.exe</div></div>
+            <div class="window-body gallery">
+                <div class="gif-slot">
+                    <img src="Images&Gifs/bonfire.gif" alt="Bonfire">
+                    <span>Rest here, traveler.</span>
+                </div>
+                <div class="gif-slot">
+                    <img src="Images&Gifs/gwyn.gif" alt="Gwyn">
+                </div>
+            </div>
+        </div>
+
+        <div class="window" style="width: 350px; bottom: 10%; right: 10%;">
+            <div class="title-bar"><div class="title-bar-text">BESTIARY_v1.0</div></div>
+            <div class="window-body">
+                <p>PROJECTS ENCOUNTERED:</p>
+                <ul class="pixel-list">
+                    <li class="boss-name" data-lore="A titan of complexity. Requires high INT.">THE FRONTEND BEHEMOTH</li>
+                    <li class="boss-name" data-lore="A grotesque API that harvests souls.">CROW-MAULER API</li>
+                </ul>
+                <div class="pixel-art-placeholder">
+                    <img src="Images&Gifs/zoanoid.gif" style="width: 100%;" alt="Bestiary Entry">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ds3-item-container">
+            <div class="slot spell-slot"></div>
+            <div class="slot secondary-slot"></div>
+            <div class="item-main">
+                <img src="Images&Gifs/EstusFlask.png" alt="Estus">
+                <div class="item-count">4</div>
+            </div>
+            <div class="slot secondary-slot-right"></div>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

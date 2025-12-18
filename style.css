@@ -1,0 +1,111 @@
+:root {
+    --bg-dark: #0a0a0a;
+    --win-bg: #1a1a1a;
+    --blood-red: #8b0000;
+    --rust-silver: #a0a0a0;
+}
+
+body {
+    background: var(--bg-dark);
+    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+    color: var(--rust-silver);
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    cursor: url('https://cur.cursors-4u.net/games/gam-4/gam372.cur'), auto;
+}
+
+/* CRT SCANLINE EFFECT */
+.crt-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* DS3 HUD & ITEM POSITIONING */
+.hud-container { position: fixed; top: 20px; left: 20px; z-index: 1000; pointer-events: none; }
+.bar-bg { width: 280px; height: 6px; background: rgba(30, 30, 30, 0.8); margin-bottom: 5px; border: 1px solid #1a1a1a; }
+.bar-fill { height: 100%; transition: width 0.5s ease; }
+.hp-fill { background: linear-gradient(90deg, #420000 0%, #b30000 50%, #420000 100%); box-shadow: 0 0 5px #f00; }
+.fp-fill { background: linear-gradient(90deg, #001a42 0%, #0055ff 50%, #001a42 100%); box-shadow: 0 0 5px #0af; }
+.st-fill { background: linear-gradient(90deg, #003300 0%, #228b22 50%, #003300 100%); box-shadow: 0 0 5px #0f0; }
+
+.ds3-item-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-top: 780px;
+    margin-left: 75px;
+}
+
+.item-main {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #444;
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.item-main img { width: 80%; }
+.item-count { position: absolute; bottom: 2px; right: 5px; color: #fff; font-size: 14px; text-shadow: 2px 2px #000; }
+
+.slot {
+    width: 60px;
+    height: 60px;
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid #333;
+    position: absolute;
+}
+
+.spell-slot { top: -60px; left: 30px; }
+.secondary-slot { top: -5px; left: -45px; }
+.secondary-slot-right { top: -5px; right: -45px; }
+
+/* WINDOWS */
+.window { background: var(--win-bg); border: 2px solid var(--rust-silver); position: absolute; box-shadow: 5px 5px 15px #000; z-index: 10; }
+.title-bar { background: #333; border-bottom: 1px solid var(--rust-silver); padding: 5px; cursor: grab; color: var(--blood-red); font-size: 12px; }
+.window-body { padding: 10px; }
+.gallery { max-height: 300px; overflow-y: auto; }
+.gif-slot img { width: 100%; filter: grayscale(0.4); border: 1px solid #444; }
+
+/* BUTTONS */
+button {
+    background: #111;
+    color: var(--rust-silver);
+    border: 1px solid var(--rust-silver);
+    padding: 5px 10px;
+    margin: 5px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+}
+
+button:hover {
+    background: var(--blood-red);
+    color: white;
+}
+
+/* FEAR & HUNGER JITTER */
+.disturbed-text { display: inline-block; animation: jitter 0.15s infinite; color: #ff3300; }
+@keyframes jitter {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 1px); }
+    100% { transform: translate(0,0); }
+}
+
+/* DEATH SCREEN */
+#death-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 9999; }
+.death-text { color: #8b0000; font-size: 80px; font-family: serif; letter-spacing: 20px; animation: jitter 0.3s infinite; }
+
+/* fog wall */
+#fog-wall { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; transition: opacity 2s; pointer-events: none; }
+.fog-dissipate { opacity: 0; }
