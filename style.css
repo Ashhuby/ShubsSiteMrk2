@@ -71,7 +71,7 @@ body {
 .secondary-slot-right { top: -5px; right: -45px; }
 
 /* WINDOWS */
-.window { background: var(--win-bg); border: 2px solid var(--rust-silver); position: absolute; box-shadow: 5px 5px 15px #000; z-index: 10; }
+.window { background: var(--win-bg); border: 2px solid var(--rust-silver); position: absolute; box-shadow: 5px 5px 15px #000; z-index: 10; box-sizing: border-box;}
 .title-bar { background: #333; border-bottom: 1px solid var(--rust-silver); padding: 5px; cursor: grab; color: var(--blood-red); font-size: 12px; }
 .window-body { padding: 10px; }
 .gallery { max-height: 300px; overflow-y: auto; }
@@ -107,5 +107,25 @@ button:hover {
 .death-text { color: #8b0000; font-size: 80px; font-family: serif; letter-spacing: 20px; animation: jitter 0.3s infinite; }
 
 /* fog wall */
-#fog-wall { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; transition: opacity 2s; pointer-events: none; }
-.fog-dissipate { opacity: 0; }
+#fog-wall {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh; 
+    z-index: 2000;
+    
+    /* Corrected the slash from \ to / */
+    background: url('Images&Gifs/fogwall.gif') no-repeat center center;
+    background-size: cover; /* Changed from fill to cover */
+    
+    opacity: 1;
+    transition: opacity 2.5s ease-in-out;
+    pointer-events: all; 
+}
+
+/* This class is added via JavaScript */
+.fog-dissipate {
+    opacity: 0 !important;
+    pointer-events: none;
+}

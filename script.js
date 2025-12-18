@@ -14,8 +14,12 @@ let bonfirePlayed = false;
 const playBonfire = () => {
     if (bonfireSnd && !bonfirePlayed) {
         bonfireSnd.volume = 0.3;
-        bonfireSnd.play().catch(() => {});
+        bonfireSnd.play().catch(() => {
+        });
         bonfirePlayed = true;
+        
+        // Remove the listener so it never tries to play again
+        document.removeEventListener('mousedown', playBonfire); 
     }
 };
 document.addEventListener('mousedown', playBonfire);
@@ -108,9 +112,27 @@ document.querySelectorAll('[data-lore]').forEach(item => {
 });
 
 // INITIAL EFFECTS
-window.onload = () => {
+document.addEventListener('DOMContentLoaded', () => {
+    const fog = document.getElementById('fog-wall');
+    const bonfireSnd = document.getElementById('bonfire-snd');
+    
     setTimeout(() => {
-        const fog = document.getElementById('fog-wall');
-        if (fog) fog.classList.add('fog-dissipate');
-    }, 500);
-};
+        if (fog) {
+            // 1. Start the visual fade
+            fog.classList.add('fog-dissipate');
+            
+            // 2. Play the sound (it will only play once now)
+            if (bonfireSnd) {
+                bonfireSnd.volume = 0.3;
+                bonfireSnd.play().catch(error => {
+                    console.log("Playback blocked by browser until user interaction.");
+                });
+            }
+            
+            // 3. Remove the fog element from the DOM after it's invisible
+            setTimeout(() => {
+                fog.style.display = 'none';
+            }, 2500); 
+        }
+    }, 1000);
+});
